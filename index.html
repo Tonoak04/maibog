@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <title>เว็บพนันตอง888</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* background: linear-gradient(135deg, #ff9a9e, #fad0c4); */
+            background: linear-gradient(135deg, #ffffff);
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            color: rgb(255, 21, 181);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 350px;
+            min-height: 400px;
+            width: 600px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+        }
+
+        p {
+            margin-bottom: 20px;
+        }
+
+        img {
+            width: 200px;
+            height: auto;
+            display: block;
+            margin: 0 auto 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+            transition: 0.3s;
+        }
+
+        #yesBtn {
+            background: #28a745;
+            color: white;
+            position: center;
+            left: 150px;
+            transition: 0.5s;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+        }
+
+        #noBtn {
+            background: #dc3545;
+            color: white;
+            position: center;
+            left: 0px;
+            z-index: 10;
+        }
+
+        #noBtn:hover {
+            transform: scale(1.1);
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 24px;
+        }
+
+        #loveImg {
+            transition: 0.3s;
+        }
+
+
+        .heart {
+            position: absolute;
+            color: pink;
+        }
+
+
+        #title {
+            transition: 0.3s;
+        }
+
+        @keyframes floatDown {
+            0% {
+                transform: translateY(-100px);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1 id="title">💖 อ้วนรักเค้ามั้ย 💖</h1>
+
+        <img id="loveImg" src="images/6666.png" alt="รูปน่ารักๆ">
+
+        <div class="buttons">
+            <button id="yesBtn" class="btn">รัก 💖</button>
+            <button id="noBtn" class="btn">ไม่รัก 💔</button>
+        </div>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        const img = document.getElementById("loveImg");
+        const noBtn = document.getElementById("noBtn");
+        const yesBtn = document.getElementById("yesBtn");
+        const result = document.getElementById("result");
+
+        const container = document.querySelector(".buttons");
+
+        const centerX = container.clientWidth / 2;
+        const centerY = container.clientHeight / 2;
+
+        yesBtn.style.left = (centerX - yesBtn.offsetWidth / 2) + "px";
+        yesBtn.style.top = (centerY - yesBtn.offsetHeight / 2) + "px";
+
+        const title = document.getElementById("title");
+
+        let clickCount = 0;
+        let noScale = 1;
+        let yesScale = 1;
+        let moveX = 0;
+
+        // Images to show when clicking 'ไม่' (cycle through these)
+        const noImages = [
+            "images/7777.gif",
+            "images/12.gif",
+            "images/33333.png",
+            "images/9999.png",
+            "images/5555.gif"
+        ];
+
+        noBtn.addEventListener("click", () => {
+            // move the button to the right each click
+            moveX += 10;
+            noBtn.style.left = moveX + "px";
+
+            // count clicks and animate scales
+            clickCount++;
+
+            noScale -= 0.1;
+            if (noScale < 0.3) noScale = 0.3;
+            noBtn.style.transform = `scale(${noScale})`;
+
+            yesScale += 0.20;
+            yesBtn.style.transform = `scale(${yesScale})`;
+
+            let currentLeft = yesBtn.offsetLeft;
+            let currentTop = yesBtn.offsetTop;
+
+            yesBtn.style.left = (currentLeft - 10) + "px";
+            yesBtn.style.top = (currentTop - 5) + "px";
+
+            // change the main image when 'ไม่' is clicked
+            const imgIndex = (clickCount - 1) % noImages.length;
+            img.src = noImages[imgIndex];
+
+            // hide the no button after several clicks
+            if (clickCount >= 5) {
+                noBtn.style.display = "none";
+            }
+        });
+
+        function createHeart() {
+            let heart = document.createElement("div");
+            heart.innerHTML = "💖";
+            heart.className = "heart";
+
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.top = "-50px";
+            heart.style.fontSize = (15 + Math.random() * 20) + "px";
+            heart.style.animation = `floatDown ${2 + Math.random() * 2}s linear forwards`;
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 3000);
+        }
+
+        yesBtn.addEventListener("click", () => {
+            title.innerHTML = "💖 เค้าก็รักอ้วนเหมือนกานนน 💖";
+            title.style.transform = "scale(1.3)";
+            document.querySelector(".buttons").style.display = "none";
+            img.src = "images/111111.gif";
+            document.body.style.background = 'linear-gradient(135deg, #ffb6c1, #ffc0cb)';
+            img.style.transform = "scale(1.2)";
+            setTimeout(() => {
+                title.style.transform = "scale(1)";
+            }, 300);
+
+            setInterval(createHeart, 300);
+        });
+    </script>
+
+</body>
+
+</html>
